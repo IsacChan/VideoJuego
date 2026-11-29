@@ -73515,6 +73515,7 @@ MonoBehaviour:
   idProgresoPiedra: mapa2_piedra
   itemPiedra: {fileID: 11400000, guid: c5391e21f8d344847b83207980a19644, type: 2}
   portalSiguienteMapa: {fileID: 461224753}
+  activarPortalAlRecoger: 1
   tagJugador: Player
   efectoRecogida: {fileID: 0}
   tiempoDesaparicion: 1
