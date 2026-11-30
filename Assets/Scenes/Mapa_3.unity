@@ -385,6 +385,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3f20aa5e9e37b934aba222c74a5c1179, type: 2}
   - {fileID: 11400000, guid: c5391e21f8d344847b83207980a19644, type: 2}
   - {fileID: 11400000, guid: 9c80cfbaa10180c4c9e6a2c3539c5de2, type: 2}
+  mostrarLogsPersistencia: 1
 --- !u!4 &66998161
 Transform:
   m_ObjectHideFlags: 0
@@ -76842,6 +76843,8 @@ MonoBehaviour:
   itemPiedra: {fileID: 11400000, guid: 3f20aa5e9e37b934aba222c74a5c1179, type: 2}
   portalSiguienteMapa: {fileID: 2277869815193703166}
   activarPortalAlRecoger: 1
+  activarCinematicaAlRecoger: 0
+  escenaCinematica: Historia_Ultima_Piedra
   tagJugador: Player
   efectoRecogida: {fileID: 0}
   tiempoDesaparicion: 1
@@ -77209,6 +77212,10 @@ PrefabInstance:
       propertyPath: salaJefe
       value: 
       objectReference: {fileID: 1712612056}
+    - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
+      propertyPath: barraVidaJefe
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7889316005338381356, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
       propertyPath: m_Name
       value: enemigo3
@@ -78777,11 +78784,11 @@ PrefabInstance:
       objectReference: {fileID: 4375409241297705372}
     - target: {fileID: 919497612324308343, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 29.1
+      value: 27
       objectReference: {fileID: 0}
     - target: {fileID: 919497612324308343, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.92
+      value: 31.4
       objectReference: {fileID: 0}
     - target: {fileID: 919497612324308343, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -87794,7 +87801,7 @@ Transform:
   m_GameObject: {fileID: 2063225958}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 29.1, y: 7.92, z: -10}
+  m_LocalPosition: {x: 27, y: 31.4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

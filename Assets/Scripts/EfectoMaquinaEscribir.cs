@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using TMPro;
 using System.Collections;
@@ -11,8 +12,9 @@ public class EfectoMaquinaEscribir : MonoBehaviour
     private AudioClip clickClip;
 
     [Header("Configuración de Tiempos y Velocidad")]
-    [Tooltip("Segundos de espera en negro antes de empezar a escribir la historia")]
-    public float retrasoInicial = 1.5f;          // NUEVO: Espera inicial
+    [Tooltip("Segundos de espera antes de empezar a escribir")]
+    public float retrasoInicial = 1.5f;
+
     [Tooltip("Tiempo de espera entre cada letra")]
     public float velocidadLetra = 0.05f;
 
@@ -20,8 +22,11 @@ public class EfectoMaquinaEscribir : MonoBehaviour
     public bool reproducirSonido = true;
 
     [Header("Interfaz")]
-    [Tooltip("Arrastra aquí el botón BtnComenzar")]
+    [Tooltip("Primer botón")]
     public GameObject botonComenzar;
+
+    [Tooltip("Segundo botón")]
+    public GameObject segundoBoton;
 
     private bool escribiendo = false;
     private bool mostrarCompleto = false;
@@ -43,13 +48,15 @@ public class EfectoMaquinaEscribir : MonoBehaviour
 
     void OnEnable()
     {
-        // Ocultamos el botón al abrir el panel antes de iniciar la animación
+        // Ocultar ambos botones al iniciar.
         if (botonComenzar != null)
-        {
             botonComenzar.SetActive(false);
-        }
 
-        if (textoTextMeshPro != null && !string.IsNullOrEmpty(textoOriginal))
+        if (segundoBoton != null)
+            segundoBoton.SetActive(false);
+
+        if (textoTextMeshPro != null &&
+            !string.IsNullOrEmpty(textoOriginal))
         {
             StopAllCoroutines();
             StartCoroutine(MostrarTextoLetraPorLetra());
@@ -62,13 +69,12 @@ public class EfectoMaquinaEscribir : MonoBehaviour
         escribiendo = true;
         mostrarCompleto = false;
 
-        // 1. NUEVO: Espera inicial antes de teclear la primera letra
         yield return new WaitForSecondsRealtime(retrasoInicial);
 
         string textoActual = "";
+
         foreach (char letra in textoOriginal.ToCharArray())
         {
-            // 2. NUEVO: Si el jugador hace clic, muestra todo de golpe y sale del bucle
             if (mostrarCompleto)
             {
                 textoTextMeshPro.text = textoOriginal;
@@ -78,7 +84,10 @@ public class EfectoMaquinaEscribir : MonoBehaviour
             textoActual += letra;
             textoTextMeshPro.text = textoActual;
 
-            if (reproducirSonido && !char.IsWhiteSpace(letra) && audioSource != null && clickClip != null)
+            if (reproducirSonido &&
+                !char.IsWhiteSpace(letra) &&
+                audioSource != null &&
+                clickClip != null)
             {
                 audioSource.pitch = Random.Range(0.85f, 1.15f);
                 audioSource.PlayOneShot(clickClip, 0.3f);
@@ -89,16 +98,16 @@ public class EfectoMaquinaEscribir : MonoBehaviour
 
         escribiendo = false;
 
-        // Al terminar de escribir todo el texto, activamos el botón
+        // Mostrar ambos botones al terminar la narración.
         if (botonComenzar != null)
-        {
             botonComenzar.SetActive(true);
-        }
+
+        if (segundoBoton != null)
+            segundoBoton.SetActive(true);
     }
 
     void Update()
     {
-        // 3. NUEVO: Detecta si el usuario hace clic izquierdo en cualquier parte mientras se escribe el texto
         if (escribiendo && Input.GetMouseButtonDown(0))
         {
             mostrarCompleto = true;
@@ -109,18 +118,28 @@ public class EfectoMaquinaEscribir : MonoBehaviour
     {
         int sampleRate = 44100;
         float duration = 0.015f;
+
         int sampleCount = Mathf.RoundToInt(sampleRate * duration);
         float[] samples = new float[sampleCount];
 
         for (int i = 0; i < sampleCount; i++)
         {
-            float noise = (Random.value * 2f - 1f);
-            float envelope = 1f - ((float)i / sampleCount); 
+            float noise = Random.value * 2f - 1f;
+            float envelope = 1f - ((float)i / sampleCount);
+
             samples[i] = noise * envelope * 0.4f;
         }
 
-        AudioClip clip = AudioClip.Create("TypewriterClick", sampleCount, 1, sampleRate, false);
+        AudioClip clip = AudioClip.Create(
+            "TypewriterClick",
+            sampleCount,
+            1,
+            sampleRate,
+            false
+        );
+
         clip.SetData(samples, 0);
+
         return clip;
     }
 }
