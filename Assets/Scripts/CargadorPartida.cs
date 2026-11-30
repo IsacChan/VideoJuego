@@ -93,6 +93,9 @@ public class RestauradorPartida : MonoBehaviour
         while (!carga.isDone)
             yield return null;
 
+        // Esperar dos frames tras terminar la carga para asegurar que OnSceneLoaded,
+        // Start() y los objetos UI del mapa estén listos antes de restaurar datos.
+        yield return null;
         yield return null;
 
         caminar jugador =
@@ -199,11 +202,6 @@ public class RestauradorPartida : MonoBehaviour
                 invManager.RestaurarSlotsGuardados(contenedor.slots);
             }
         }
-
-        // Restaurar estado/valor de correr tal como quedó guardado (sin rellenarlo)
-        // Ejemplo si usas PlayerPrefs:
-        // if (PlayerPrefs.HasKey("EnergiaCorrerGuardada"))
-        //     jugador.energiaActual = PlayerPrefs.GetFloat("EnergiaCorrerGuardada");
 
         Canvas[] canvases =
             FindObjectsByType<Canvas>(

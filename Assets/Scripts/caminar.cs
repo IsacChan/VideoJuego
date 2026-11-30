@@ -40,6 +40,9 @@ public class caminar : MonoBehaviour
     private bool recibiendoDanio = false;
 
     private SpriteRenderer spriteRenderer;
+    private readonly Color colorBaseJugador = Color.white;
+    private readonly Color colorInvulnerabilidad = new Color(1f, 0.92f, 0.45f, 1f);
+    private readonly Color colorFuerza = new Color(0.55f, 0.82f, 1f, 1f);
 
     public float tiempoParpadeo = 0.1f;
 
@@ -113,6 +116,8 @@ public class caminar : MonoBehaviour
         {
             OcultarUIFuerza();
         }
+
+        ActualizarColorEfectos();
     }
 
     private void ReenlazarUIEfectos()
@@ -171,6 +176,7 @@ public class caminar : MonoBehaviour
         ReenlazarUIEfectos();
         OcultarUIInvulnerabilidad();
         OcultarUIFuerza();
+        ActualizarColorEfectos();
 
         // Buscamos automáticamente el controlador de corazones de forma global (incluso en DontDestroyOnLoad)
         if (controladorCorazones == null)
@@ -476,6 +482,30 @@ public class caminar : MonoBehaviour
 
 
     // =========================
+    // CONTROL CENTRAL DE COLOR DE EFECTOS
+    // =========================
+
+    private void ActualizarColorEfectos()
+    {
+        if (spriteRenderer == null || recibiendoDanio)
+            return;
+
+        if (esInvulnerable)
+        {
+            spriteRenderer.color = colorInvulnerabilidad;
+        }
+        else if (tieneFuerzaActiva)
+        {
+            spriteRenderer.color = colorFuerza;
+        }
+        else
+        {
+            spriteRenderer.color = colorBaseJugador;
+        }
+    }
+
+
+    // =========================
     // INVULNERABILIDAD (MONEDA)
     // =========================
 
@@ -496,12 +526,7 @@ public class caminar : MonoBehaviour
         ReenlazarUIEfectos();
 
         esInvulnerable = true;
-        Color colorOriginal = spriteRenderer != null ? spriteRenderer.color : Color.white;
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = new Color(1f, 0.92f, 0.45f, 1f);
-        }
+        ActualizarColorEfectos();
 
         if (contenedorInvulnerabilidad != null)
         {
@@ -518,6 +543,15 @@ public class caminar : MonoBehaviour
 
         while (tiempoRestante > 0f)
         {
+            if (muerto)
+            {
+                esInvulnerable = false;
+                invulnerabilidadMonedaRoutine = null;
+                OcultarUIInvulnerabilidad();
+                ActualizarColorEfectos();
+                yield break;
+            }
+
             if (textoInvulnerabilidad == null)
             {
                 ReenlazarUIEfectos();
@@ -538,6 +572,8 @@ public class caminar : MonoBehaviour
                 }
             }
 
+            ActualizarColorEfectos();
+
             tiempoRestante -= Time.deltaTime;
             yield return null;
         }
@@ -549,15 +585,11 @@ public class caminar : MonoBehaviour
 
         yield return new WaitForSeconds(0.15f);
 
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = colorOriginal;
-        }
-
-        OcultarUIInvulnerabilidad();
-
         esInvulnerable = false;
         invulnerabilidadMonedaRoutine = null;
+        OcultarUIInvulnerabilidad();
+        ActualizarColorEfectos();
+
         Debug.Log("La invulnerabilidad por moneda ha terminado.");
     }
 
@@ -597,12 +629,7 @@ public class caminar : MonoBehaviour
         ReenlazarUIEfectos();
 
         multiplicadorFuerza = multiplicador;
-        Color colorOriginal = spriteRenderer != null ? spriteRenderer.color : Color.white;
-
-        if (spriteRenderer != null && !esInvulnerable)
-        {
-            spriteRenderer.color = new Color(0.55f, 0.82f, 1f, 1f);
-        }
+        ActualizarColorEfectos();
 
         if (contenedorFuerza != null)
         {
@@ -624,6 +651,7 @@ public class caminar : MonoBehaviour
                 multiplicadorFuerza = 1f;
                 fuerzaPocionRoutine = null;
                 OcultarUIFuerza();
+                ActualizarColorEfectos();
                 yield break;
             }
 
@@ -647,10 +675,7 @@ public class caminar : MonoBehaviour
                 }
             }
 
-            if (spriteRenderer != null && !esInvulnerable && !recibiendoDanio)
-            {
-                spriteRenderer.color = new Color(0.55f, 0.82f, 1f, 1f);
-            }
+            ActualizarColorEfectos();
 
             tiempoRestante -= Time.deltaTime;
             yield return null;
@@ -666,11 +691,7 @@ public class caminar : MonoBehaviour
         multiplicadorFuerza = 1f;
         fuerzaPocionRoutine = null;
         OcultarUIFuerza();
-
-        if (spriteRenderer != null && !esInvulnerable && !recibiendoDanio)
-        {
-            spriteRenderer.color = colorOriginal;
-        }
+        ActualizarColorEfectos();
 
         Debug.Log("El efecto de la poción azul de fuerza ha terminado.");
     }
@@ -779,6 +800,7 @@ public class caminar : MonoBehaviour
         yield return new WaitForSeconds(tiempoParalizado);
         rb2D.linearVelocity = Vector2.zero;
         recibiendoDanio = false;
+        ActualizarColorEfectos();
     }
 
     private IEnumerator Parpadear()
@@ -797,6 +819,7 @@ public class caminar : MonoBehaviour
         }
 
         spriteRenderer.enabled = true;
+        ActualizarColorEfectos();
     }
 
     private IEnumerator DetenerRebote()
@@ -814,6 +837,8 @@ public class caminar : MonoBehaviour
         recibiendoDanio = false;
         atacando = false;
 
+        esInvulnerable = false;
+        invulnerabilidadMonedaRoutine = null;
         multiplicadorFuerza = 1f;
         fuerzaPocionRoutine = null;
 
@@ -828,6 +853,7 @@ public class caminar : MonoBehaviour
         OcultarUIFuerza();
 
         spriteRenderer.enabled = true;
+        spriteRenderer.color = colorBaseJugador;
 
         animator.SetTrigger("Death");
 
@@ -861,6 +887,8 @@ public class caminar : MonoBehaviour
         recibiendoDanio = false;
         atacando = false;
 
+        esInvulnerable = false;
+        invulnerabilidadMonedaRoutine = null;
         multiplicadorFuerza = 1f;
         fuerzaPocionRoutine = null;
 
@@ -871,6 +899,7 @@ public class caminar : MonoBehaviour
             attackHitbox.SetActive(false);
 
         spriteRenderer.enabled = true;
+        spriteRenderer.color = colorBaseJugador;
         OcultarUIInvulnerabilidad();
         OcultarUIFuerza();
 

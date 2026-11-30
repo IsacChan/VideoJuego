@@ -340,7 +340,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 751047032}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CargadorPartida, Assembly-CSharp
         m_MethodName: CargarPartida
         m_Mode: 1
@@ -1287,52 +1287,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648274059}
   m_CullTransparentMesh: 1
---- !u!1 &751047031
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 751047033}
-  - component: {fileID: 751047032}
-  m_Layer: 0
-  m_Name: AdministradorCarga
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &751047032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 751047031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 294e1672840baac4285d8d1ad7910325, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CargadorPartida
-  prefabHUD: {fileID: 8336038692600681126, guid: e4cbcd9eabc62644b9f211af60b147bb, type: 3}
-  prefabInventario: {fileID: 1192415434641894328, guid: a38b88962bdf9bc4392f4abab43712bd, type: 3}
---- !u!4 &751047033
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 751047031}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 973.3412, y: 584.1958, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &751761532
 GameObject:
   m_ObjectHideFlags: 0
@@ -3987,5 +3941,4 @@ SceneRoots:
   - {fileID: 1233724336}
   - {fileID: 1152843004}
   - {fileID: 547360405}
-  - {fileID: 751047033}
   - {fileID: 2015288350}

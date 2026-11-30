@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -9,6 +10,8 @@ public class InventarioJugador : MonoBehaviour
     [Header("Progreso de Llaves")]
     public int llavesActuales = 0;
     public int llavesTotalesRequeridas = 3;
+    [Tooltip("Si está activo, reinicia las llaves a 0 al entrar a escenas cuyo nombre contenga 'mapa'")]
+    public bool resetearLlavesEnMapas = false;
 
     [Header("UI - Referencia al Texto")]
     [SerializeField] private TextMeshProUGUI textoLlaves;
@@ -30,6 +33,7 @@ public class InventarioJugador : MonoBehaviour
 
         llavesActuales = 0;
         ReenlazarTextoUI();
+        ActualizarUI();
     }
 
     public static InventarioJugador ObtenerOCrear()
@@ -67,20 +71,25 @@ public class InventarioJugador : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        ReenlazarTextoUI();
-
-        if (scene.name.Contains("mapa") || scene.name.Contains("Mapa"))
+        if (resetearLlavesEnMapas && (scene.name.Contains("mapa") || scene.name.Contains("Mapa")))
         {
             llavesActuales = 0;
         }
 
+        ReenlazarTextoUI();
+        ActualizarUI();
+        StartCoroutine(ReenlazarSiguienteFrame());
+    }
+
+    private IEnumerator ReenlazarSiguienteFrame()
+    {
+        yield return null;
+        ReenlazarTextoUI();
         ActualizarUI();
     }
 
     private void ReenlazarTextoUI()
     {
-        textoLlaves = null;
-
         Canvas[] canvases = FindObjectsByType<Canvas>(
             FindObjectsInactive.Include,
             FindObjectsSortMode.None
@@ -98,9 +107,12 @@ public class InventarioJugador : MonoBehaviour
                 {
                     if (t != null && t.name == nombreObjetoTextoUI)
                     {
-                        textoLlaves = t.GetComponent<TextMeshProUGUI>();
-                        if (textoLlaves != null)
+                        TextMeshProUGUI tmp = t.GetComponent<TextMeshProUGUI>();
+                        if (tmp != null)
+                        {
+                            textoLlaves = tmp;
                             return;
+                        }
                     }
                 }
             }
@@ -132,6 +144,8 @@ public class InventarioJugador : MonoBehaviour
     public void AgregarLlave()
     {
         llavesActuales++;
+        if (textoLlaves == null)
+            ReenlazarTextoUI();
         ActualizarUI();
         Debug.Log("¡Llave obtenida! Total: " + llavesActuales);
     }
@@ -145,6 +159,9 @@ public class InventarioJugador : MonoBehaviour
 
     private void ActualizarUI()
     {
+        if (textoLlaves == null)
+            ReenlazarTextoUI();
+
         if (textoLlaves != null)
         {
             textoLlaves.text = $"{llavesActuales} / {llavesTotalesRequeridas}";

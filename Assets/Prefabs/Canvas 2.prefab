@@ -228,7 +228,6 @@ GameObject:
   - component: {fileID: 4058812501618452115}
   - component: {fileID: 6836493993072713185}
   - component: {fileID: 1740234594244114125}
-  - component: {fileID: 6627788812690862482}
   m_Layer: 5
   m_Name: Canvas 2
   m_TagString: Untagged
@@ -333,25 +332,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
   inventoryPanel: {fileID: 8188248629421905086}
   toggleKey: 105
---- !u!114 &6627788812690862482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1192415434641894328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e70bea61f41b8034aad62cd04890fccb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  numeroDeSlots: 10
-  slotContainer: {fileID: 2512928149266120553}
-  slotPrefab: {fileID: 4642239017989259669, guid: c1f4a89fe508f3743b9ef6c925ac702f, type: 3}
-  catalogoItems:
-  - {fileID: 11400000, guid: 418e61e3953af27489298020990b81e9, type: 2}
-  - {fileID: 11400000, guid: 6d33b29e23f0dd04da80e90f10ebbb5d, type: 2}
-  - {fileID: 11400000, guid: e62ffc5995a11464085e248b56072a0a, type: 2}
 --- !u!1 &3818814116407827399
 GameObject:
   m_ObjectHideFlags: 0
