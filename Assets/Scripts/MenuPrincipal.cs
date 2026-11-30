@@ -6,6 +6,8 @@ public class MenuPrincipal : MonoBehaviour
     [Header("Configuración de Escenas")]
     [Tooltip("Nombre exacto de la escena del juego a la que se cambiará al pulsar Jugar")]
     public string nombreEscenaJuego = "mapa 1";
+    [Tooltip("Escena a cargar al pulsar Jugar (para que cargue el audio de esa escena)")]
+    public string nombreEscenaPlay = "";
 
     [Header("UI Persistente (Partida Nueva)")]
     [Tooltip("Arrastra aquí tu Prefab del HUD si aún no está en mapa 1")]
@@ -18,7 +20,12 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Jugar()
     {
-        if (panelHistoria != null)
+        if (!string.IsNullOrEmpty(nombreEscenaPlay))
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(nombreEscenaPlay);
+        }
+        else if (panelHistoria != null)
         {
             panelHistoria.SetActive(true);
         }
