@@ -24,6 +24,11 @@ public class PortalMapa : MonoBehaviour
         DatosTransporte.vidaJugador = jugador.vidaActual;
         DatosTransporte.datosInicializados = true;
 
+        if (InventoryManager.instancia != null)
+        {
+            DatosTransporte.slotsInventario = InventoryManager.instancia.ObtenerSlotsGuardados();
+        }
+
         // 1. Detenemos al jugador por completo al cruzar el portal
         Rigidbody2D rb = jugador.GetComponent<Rigidbody2D>();
         if (rb != null)

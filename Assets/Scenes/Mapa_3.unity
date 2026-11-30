@@ -353,7 +353,6 @@ GameObject:
   m_Component:
   - component: {fileID: 66998161}
   - component: {fileID: 66998160}
-  - component: {fileID: 66998159}
   m_Layer: 0
   m_Name: InventoryManager
   m_TagString: Untagged
@@ -361,18 +360,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &66998159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 66998158}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b43c192e8153f124e814f5f19531a42b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PersistirHUD
 --- !u!114 &66998160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88132,6 +88119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventarioJugador
   llavesActuales: 0
   llavesTotalesRequeridas: 3
+  resetearLlavesEnMapas: 0
   textoLlaves: {fileID: 796503404951550055}
   nombreObjetoTextoUI: TextoLlaves
 --- !u!4 &2139856352

@@ -55,7 +55,9 @@ public class ChestController : MonoBehaviour
 
     void OpenChest()
     {
+        if (isOpen) return;
         isOpen = true;
+        playerIsClose = false;
 
         if (anim != null)
         {
@@ -82,6 +84,19 @@ public class ChestController : MonoBehaviour
         Destroy(gameObject, 2.5f);
     }
 
+    private InventoryManager ObtenerInventoryManager()
+    {
+        if (InventoryManager.instancia != null)
+            return InventoryManager.instancia;
+
+        InventoryManager encontrado = FindFirstObjectByType<InventoryManager>(FindObjectsInactive.Include);
+        if (encontrado != null)
+        {
+            InventoryManager.instancia = encontrado;
+        }
+        return encontrado;
+    }
+
     void GiveLoot()
     {
         if (possibleItems != null && possibleItems.Length > 0)
@@ -92,8 +107,15 @@ public class ChestController : MonoBehaviour
             if (itemToGive != null)
             {
                 int cantidad = Random.Range(cantidadMinima, cantidadMaxima + 1);
-                
-                bool exito = InventoryManager.instancia.AñadirItem(itemToGive, cantidad);
+                InventoryManager gestor = ObtenerInventoryManager();
+
+                if (gestor == null)
+                {
+                    Debug.LogWarning($"[ChestController] No hay InventoryManager en la escena '{gameObject.scene.name}' para añadir '{itemToGive.nombreItem}'.");
+                    return;
+                }
+
+                bool exito = gestor.AñadirItem(itemToGive, cantidad);
 
                 string mensajeFinal = "";
                 if (exito)

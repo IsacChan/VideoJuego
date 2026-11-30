@@ -36,6 +36,9 @@ public class InventoryManager : MonoBehaviour
     [Tooltip("Arrastra aquí todos los ItemData de tu juego para poder recrearlos al cargar")]
     public List<ItemData> catalogoItems = new List<ItemData>();
 
+    [Header("Diagnóstico")]
+    public bool mostrarLogsPersistencia = true;
+
     private List<InventoryItem> slots = new List<InventoryItem>();
 
     private void Awake()
@@ -90,9 +93,6 @@ public class InventoryManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name != gameObject.scene.name)
-            return;
-
         instancia = this;
 
         if (destruirCanvas1Y2)
@@ -356,6 +356,11 @@ public class InventoryManager : MonoBehaviour
                     nombreItem = slot.itemActual.nombreItem,
                     cantidad = slot.cantidad
                 });
+
+                if (mostrarLogsPersistencia)
+                {
+                    Debug.Log($"[ObtenerSlotsGuardados] Guardando '{slot.itemActual.nombreItem}' (x{slot.cantidad}) en escena '{SceneManager.GetActiveScene().name}'.");
+                }
             }
             else
             {
@@ -371,8 +376,14 @@ public class InventoryManager : MonoBehaviour
 
     public void RestaurarSlotsGuardados(List<SlotGuardado> datosSlots)
     {
-        if (datosSlots == null)
+        if (datosSlots == null || datosSlots.Count == 0)
+        {
+            if (mostrarLogsPersistencia)
+            {
+                Debug.LogWarning("[RestaurarSlotsGuardados] datosSlots vino null o vacío; se omite para no perder ítems.");
+            }
             return;
+        }
 
         ResolverReferenciasUI();
 
@@ -402,6 +413,12 @@ public class InventoryManager : MonoBehaviour
             if (!string.IsNullOrEmpty(nombreBuscado) && cant > 0)
             {
                 ItemData encontrado = catalogoItems.Find(x => x != null && x.nombreItem == nombreBuscado);
+
+                if (mostrarLogsPersistencia)
+                {
+                    Debug.Log($"[RestaurarSlotsGuardados] Slot {i}: guardado='{nombreBuscado}' (x{cant}) | Catalogo={(encontrado != null ? encontrado.name : "NULL")}");
+                }
+
                 if (encontrado != null)
                 {
                     slots[i].AsignarItem(encontrado, cant);

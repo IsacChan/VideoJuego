@@ -190,6 +190,7 @@ public class caminar : MonoBehaviour
         if (DatosTransporte.datosInicializados)
         {
             RestaurarVidaGuardada((int)DatosTransporte.vidaJugador);
+            StartCoroutine(RestaurarInventarioSiguienteFrame());
         }
         else
         {
@@ -204,6 +205,18 @@ public class caminar : MonoBehaviour
         sistemaEmbestida = GetComponent<EmbestidaJugador>();
 
         tiempoCarreraRestante = duracionCarrera;
+    }
+
+    private IEnumerator RestaurarInventarioSiguienteFrame()
+    {
+        yield return null;
+
+        if (InventoryManager.instancia != null &&
+            DatosTransporte.slotsInventario != null &&
+            DatosTransporte.slotsInventario.Count > 0)
+        {
+            InventoryManager.instancia.RestaurarSlotsGuardados(DatosTransporte.slotsInventario);
+        }
     }
 
 
