@@ -69,19 +69,23 @@ public class DesbloqueoJefeFinal : MonoBehaviour
         }
     }
 
-    private void Update()
+private void Update()
+{
+    // Esperar hasta que termine la cinemática.
+    if (GestorCinematicaPiedra.CinematicaEnCurso)
+        return;
+
+    if (jefeDesbloqueado)
+        return;
+
+    if (InventoryManager.instancia == null)
+        return;
+
+    if (TieneLasTresPiedras())
     {
-        if (jefeDesbloqueado)
-            return;
-
-        if (InventoryManager.instancia == null)
-            return;
-
-        if (TieneLasTresPiedras())
-        {
-            DesbloquearJefe();
-        }
+        DesbloquearJefe();
     }
+}
 
     private bool TieneLasTresPiedras()
     {

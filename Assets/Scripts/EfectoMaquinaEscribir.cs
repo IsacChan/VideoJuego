@@ -63,7 +63,7 @@ public class EfectoMaquinaEscribir : MonoBehaviour
         mostrarCompleto = false;
 
         // 1. NUEVO: Espera inicial antes de teclear la primera letra
-        yield return new WaitForSeconds(retrasoInicial);
+        yield return new WaitForSecondsRealtime(retrasoInicial);
 
         string textoActual = "";
         foreach (char letra in textoOriginal.ToCharArray())
@@ -84,7 +84,7 @@ public class EfectoMaquinaEscribir : MonoBehaviour
                 audioSource.PlayOneShot(clickClip, 0.3f);
             }
 
-            yield return new WaitForSeconds(velocidadLetra);
+            yield return new WaitForSecondsRealtime(velocidadLetra);
         }
 
         escribiendo = false;

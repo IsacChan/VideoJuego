@@ -13,8 +13,11 @@ public class PiedraMagica : MonoBehaviour
 
     [Header("Portal")]
     [SerializeField] private GameObject portalSiguienteMapa;
-
     [SerializeField] private bool activarPortalAlRecoger = true;
+
+    [Header("Cinemática especial")]
+    [SerializeField] private bool activarCinematicaAlRecoger = false;
+    [SerializeField] private string escenaCinematica = "Historia_Ultima_Piedra";
 
     [Header("Detección")]
     [SerializeField] private string tagJugador = "Player";
@@ -49,11 +52,9 @@ public class PiedraMagica : MonoBehaviour
         return ProgresoMundo.EstaCompletado(idProgresoPiedra);
     }
 
-    // Aparecer en el lugar donde murió el jefe.
     public void AparecerEn(Vector3 posicion)
     {
         transform.position = posicion;
-
         recogida = false;
 
         if (efectoRecogida != null)
@@ -71,7 +72,6 @@ public class PiedraMagica : MonoBehaviour
             portalSiguienteMapa.SetActive(false);
     }
 
-    // Restaurar portal después de cargar una partida.
     public void RestaurarPortal()
     {
         if (portalSiguienteMapa != null)
@@ -131,9 +131,7 @@ public class PiedraMagica : MonoBehaviour
 
         if (!agregado)
         {
-            Debug.Log(
-                "Inventario lleno. No se pudo recoger la piedra."
-            );
+            Debug.Log("Inventario lleno. No se pudo recoger la piedra.");
 
             InventoryNavigation navegacion =
                 FindFirstObjectByType<InventoryNavigation>();
@@ -161,29 +159,44 @@ public class PiedraMagica : MonoBehaviour
         if (efectoRecogida != null)
             efectoRecogida.SetActive(true);
 
-        // Solo activar portal si está habilitada la opción.
+        // Activación normal del portal.
         if (activarPortalAlRecoger)
         {
             if (portalSiguienteMapa != null)
             {
                 portalSiguienteMapa.SetActive(true);
-
-                Debug.Log(
-                    "¡Piedra Mágica obtenida! Portal desbloqueado."
-                );
+                Debug.Log("¡Piedra Mágica obtenida! Portal desbloqueado.");
             }
             else
             {
                 Debug.LogWarning(
-                    "La piedra está configurada para activar un portal, pero no tiene uno asignado."
+                    "La piedra no tiene un portal asignado."
                 );
             }
         }
         else
         {
-            Debug.Log(
-                "¡Piedra Mágica final obtenida! No se necesita otro portal."
-            );
+            Debug.Log("¡Piedra Mágica obtenida!");
+        }
+
+        // Activar la cinemática únicamente en la piedra configurada.
+        if (activarCinematicaAlRecoger)
+        {
+            if (portalSiguienteMapa != null)
+                portalSiguienteMapa.SetActive(false);
+
+            if (GestorCinematicaPiedra.Instancia != null)
+            {
+                GestorCinematicaPiedra.Instancia.IniciarCinematica(
+                    escenaCinematica
+                );
+            }
+            else
+            {
+                Debug.LogError(
+                    "No se encontró GestorCinematicaPiedra en el mapa."
+                );
+            }
         }
 
         StartCoroutine(Desaparecer());
@@ -191,10 +204,7 @@ public class PiedraMagica : MonoBehaviour
 
     IEnumerator Desaparecer()
     {
-        yield return new WaitForSecondsRealtime(
-            tiempoDesaparicion
-        );
-
+        yield return new WaitForSecondsRealtime(tiempoDesaparicion);
         gameObject.SetActive(false);
     }
 }
