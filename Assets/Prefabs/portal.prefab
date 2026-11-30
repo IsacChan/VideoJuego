@@ -174,5 +174,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7479e6319c0b0fe40a153f7f4746faf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortalMapa
-  nombreMapa: Mapa_2
+  nombreEscenaHistoria: EscenaHistoria
   puntoDestino: EntradaMapa2
