@@ -554,6 +554,14 @@ PrefabInstance:
         definitivo apenas comienza: su ca\xEDda ha despertado a Aether, y ahora le
         aguarda el desaf\xEDo final de vencerlo para sellar el destino de su traves\xEDa.\""
       objectReference: {fileID: 0}
+    - target: {fileID: 8851877091104575549, guid: be180387b9ddfaf47a586ee649d3a5f7, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851877091104575549, guid: be180387b9ddfaf47a586ee649d3a5f7, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
