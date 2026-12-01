@@ -132,36 +132,36 @@ public class EmbestidaJugador : MonoBehaviour
                 enemigo.transform.root == transform.root)
                 continue;
 
-            // Buscar colliders en el enemigo y sus hijos
-            Collider2D[] colliders =
-                enemigo.GetComponentsInChildren<Collider2D>();
 
-            foreach (Collider2D candidato in colliders)
-            {
-                if (candidato == null ||
-                    !candidato.enabled ||
-                    !candidato.gameObject.activeInHierarchy)
-                    continue;
+// Buscar colliders en el enemigo y sus hijos
+Collider2D[] colliders =
+    enemigo.GetComponentsInChildren<Collider2D>(true);
 
-                // Ignorar hitboxes de ataque
-                if (candidato.isTrigger)
-                    continue;
+foreach (Collider2D candidato in colliders)
+{
+    if (candidato == null ||
+        !candidato.enabled ||
+        !candidato.gameObject.activeInHierarchy)
+        continue;
 
-                float distancia = Vector2.Distance(
-                    rb.position,
-                    candidato.ClosestPoint(rb.position)
-                );
+    // Permitir colliders normales y Trigger.
+    // No descartar las hitboxes de los objetos hijos.
 
-                if (distancia > radioDeteccion)
-                    continue;
+    float distancia = Vector2.Distance(
+        rb.position,
+        candidato.ClosestPoint(rb.position)
+    );
 
-                if (distancia < distanciaMinima)
-                {
-                    distanciaMinima = distancia;
-                    enemigoCercano = candidato;
-                }
-            }
-        }
+    if (distancia > radioDeteccion)
+        continue;
+
+    if (distancia < distanciaMinima)
+    {
+        distanciaMinima = distancia;
+        enemigoCercano = candidato;
+    }
+}}
+
 
         if (enemigoCercano == null)
         {
@@ -243,12 +243,13 @@ public class EmbestidaJugador : MonoBehaviour
     // CAUSAR DAÑO
     // =========================
 
-    private void GolpearEnemigo(Collider2D objetivo)
+
+private void GolpearEnemigo(Collider2D objetivo)
 {
     if (objetivo == null)
         return;
 
-    // 1. Buscar enemigos que implementen IRecibirDanio
+    // Buscar IRecibirDanio en el objeto y sus padres.
     MonoBehaviour[] componentes =
         objetivo.GetComponentsInParent<MonoBehaviour>();
 
@@ -260,14 +261,14 @@ public class EmbestidaJugador : MonoBehaviour
 
             Debug.Log(
                 "Embestida exitosa mediante IRecibirDanio: " +
-                objetivo.name
+                componente.name
             );
 
             return;
         }
     }
 
-    // 2. Buscar enemigos que utilizan enemigo.cs
+    // Buscar enemigo.cs en el objeto o sus padres.
     enemigo enemigoNormal =
         objetivo.GetComponentInParent<enemigo>();
 
@@ -276,16 +277,15 @@ public class EmbestidaJugador : MonoBehaviour
         enemigoNormal.RecibirDanio(danioEmbestida);
 
         Debug.Log(
-            "Embestida exitosa contra " +
-            objetivo.name +
-            " usando enemigo.cs. Daño: " +
-            danioEmbestida
+            "Embestida exitosa contra enemigo: " +
+            enemigoNormal.name +
+            ". Daño: " + danioEmbestida
         );
 
         return;
     }
 
-    // 3. Buscar enemigos que utilizan SaludJefe.cs
+    // Buscar SaludJefe.cs en el objeto o sus padres.
     SaludJefe saludJefe =
         objetivo.GetComponentInParent<SaludJefe>();
 
@@ -295,9 +295,8 @@ public class EmbestidaJugador : MonoBehaviour
 
         Debug.Log(
             "Embestida exitosa contra jefe: " +
-            objetivo.name +
-            ". Daño: " +
-            danioEmbestida
+            saludJefe.name +
+            ". Daño: " + danioEmbestida
         );
 
         return;

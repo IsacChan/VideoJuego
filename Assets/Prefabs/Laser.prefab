@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -396,12 +396,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserGiratorio
   retrasoAntesDelDisparo: 1.5
-  velocidadRotacion: 60
+  velocidadRotacion: 40
   duracion: 2
   intervaloDanio: 0.3
   efectoCarga: {fileID: 6012308056592219750}
   efectoLaser: {fileID: 1125121673837841643}
   duracionCarga: 3
-  colliderLaser: {fileID: 5692131324749082447}
+  puntoOrigen: {fileID: 1210485340703448239}
   spriteLaser: {fileID: 3520883547012561125}
+  colliderLaser: {fileID: 5692131324749082447}
   grosorCollider: 0.8
+  capasObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
+  longitudMaxima: 10
+  margenObstaculo: 0.05

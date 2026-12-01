@@ -77216,6 +77216,18 @@ PrefabInstance:
       propertyPath: sliderVida
       value: 
       objectReference: {fileID: 2524849576276730248, guid: 05d491fb69f721b41b549561285033ab, type: 3}
+    - target: {fileID: 3692118205800714155, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
+      propertyPath: radio
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3692118205800714155, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
+      propertyPath: cantidadRaices
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
       propertyPath: player
       value: 
@@ -77225,12 +77237,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1712612056}
     - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
+      propertyPath: attackRange
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
       propertyPath: barraVidaJefe
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
       propertyPath: attackCooldown
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
+      propertyPath: detectionRadius
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7115749407848656776, guid: b93af4d3d04006a4c94b027d9d8e986c, type: 3}
       propertyPath: tiempoEntreLaser
@@ -78952,11 +78972,11 @@ PrefabInstance:
       objectReference: {fileID: 4375409241297705372}
     - target: {fileID: 919497612324308343, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.02
+      value: -11.5
       objectReference: {fileID: 0}
     - target: {fileID: 919497612324308343, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.59
+      value: -5.7
       objectReference: {fileID: 0}
     - target: {fileID: 919497612324308343, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -78994,6 +79014,18 @@ PrefabInstance:
       propertyPath: checkpointInicial
       value: 
       objectReference: {fileID: 1954293637}
+    - target: {fileID: 7219643986635529600, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219643986635529600, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219643986635529600, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1605006201
+      objectReference: {fileID: 0}
     - target: {fileID: 7997272894511456651, guid: b956e6b5b07b9d84f8669854aa1fff6a, type: 3}
       propertyPath: m_Name
       value: south_0
@@ -88242,7 +88274,7 @@ Transform:
   m_GameObject: {fileID: 2063225958}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.02, y: -5.59, z: -10}
+  m_LocalPosition: {x: -11.5, y: -5.7, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -87,6 +87,8 @@ public SalaJefe salaJefe;
 public bool esJefeFinal = false;
 
 public GameObject piedraMagicaFinal;
+[Header("Cinemática del jefe final")]
+public ControladorCinematicaFinal controladorCinematica;
 
 
     // =========================
@@ -478,73 +480,100 @@ private void Morir()
 }
 
 
+
 private IEnumerator DestruirDespuesDeMuerte()
 {
-    // Tiempo máximo para detectar el inicio de la animación.
     float tiempoEspera = 0f;
-    float tiempoMaximoEspera = 2f;
+    float tiempoMaximoEspera = 3f;
 
     bool animacionEncontrada = false;
 
-    // Esperar hasta que el Animator entre en Death.
+    // Esperar hasta que el Animator entre en derrota.
     while (tiempoEspera < tiempoMaximoEspera)
     {
         AnimatorStateInfo estado =
             animator.GetCurrentAnimatorStateInfo(0);
 
-        if (estado.IsName("Death"))
+        if (estado.IsName("derrota"))
         {
             animacionEncontrada = true;
             break;
         }
 
-        // Comprobar también si está realizando la transición.
+        // Comprobar si está entrando mediante una transición.
         if (animator.IsInTransition(0))
         {
             AnimatorStateInfo siguiente =
                 animator.GetNextAnimatorStateInfo(0);
 
-            if (siguiente.IsName("Death"))
+            if (siguiente.IsName("derrota"))
             {
-                animacionEncontrada = true;
-
-                // Esperar a que termine la transición.
                 while (animator.IsInTransition(0))
                     yield return null;
+
+                animacionEncontrada =
+                    animator.GetCurrentAnimatorStateInfo(0)
+                    .IsName("derrota");
 
                 break;
             }
         }
 
         tiempoEspera += Time.unscaledDeltaTime;
-
         yield return null;
     }
 
     if (animacionEncontrada)
     {
-        Debug.Log("Animación Death detectada. Esperando su finalización.");
+        Debug.Log("Animación derrota detectada.");
 
-        // Esperar hasta que termine el primer ciclo de animación.
-        while (animator.GetCurrentAnimatorStateInfo(0).IsName("Death") &&
-               animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+        // Esperar hasta que termine completamente.
+        while (true)
         {
+            AnimatorStateInfo estado =
+                animator.GetCurrentAnimatorStateInfo(0);
+
+            if (!estado.IsName("derrota"))
+                break;
+
+            if (estado.normalizedTime >= 1f)
+                break;
+
             yield return null;
         }
+
+        Debug.Log("Animación derrota finalizada.");
     }
     else
     {
         Debug.LogWarning(
-            "No se encontró el estado Death. Se aplicará tiempo de respaldo."
+            "No se encontró la animación derrota. " +
+            "Se utilizará tiempo de respaldo."
         );
 
         yield return new WaitForSecondsRealtime(2f);
     }
 
-    Debug.Log("Animación finalizada. Destruyendo enemigo.");
+    // Reproducir cinemática únicamente para el jefe final.
+    if (esJefeFinal)
+    {
+        if (controladorCinematica != null)
+        {
+            controladorCinematica.ReproducirCinematica();
+        }
+        else
+        {
+            Debug.LogError(
+                "No se asignó el controlador de la cinemática."
+            );
+        }
+    }
+
+    Debug.Log("Destruyendo enemigo.");
 
     Destroy(gameObject);
 }
+
 
 
 private void LanzarLaser()

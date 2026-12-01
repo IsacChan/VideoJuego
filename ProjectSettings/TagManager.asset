@@ -12,7 +12,7 @@ TagManager:
   - Enemy
   - Water
   - UI
-  - 
+  - ObstaculosLaser
   - 
   - 
   - 
@@ -41,6 +41,15 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Obstaculos
+    uniqueID: 1029995875
+    locked: 0
+  - name: Laser
+    uniqueID: 469186995
+    locked: 0
+  - name: player
+    uniqueID: 2689961095
     locked: 0
   m_RenderingLayers:
   - Default

@@ -4,8 +4,8 @@ using System.Collections;
 
 public class LaserGiratorio : MonoBehaviour
 {
-    [Header("Anticipación del ataque")]
-public float retrasoAntesDelDisparo = 0.5f;
+    [Header("Anticipación")]
+    public float retrasoAntesDelDisparo = 0.5f;
 
     [Header("Rotación")]
     public float velocidadRotacion = 60f;
@@ -21,19 +21,61 @@ public float retrasoAntesDelDisparo = 0.5f;
     public GameObject efectoLaser;
     public float duracionCarga = 1f;
 
-    [Header("Collider automático")]
-    public BoxCollider2D colliderLaser;
+    [Header("Origen y visual")]
+    public Transform puntoOrigen;
     public SpriteRenderer spriteLaser;
+
+    [Header("Collider")]
+    public BoxCollider2D colliderLaser;
     [Range(0.1f, 1f)]
     public float grosorCollider = 0.8f;
+
+    [Header("Obstáculos")]
+    public LayerMask capasObstaculos;
+
+    public float longitudMaxima = 10f;
+    public float margenObstaculo = 0.05f;
 
     private Transform jugador;
     private Transform origenDanio;
 
     private float siguienteDanio;
-    private bool activo = false;
+    private bool activo;
 
-    private Coroutine secuenciaActiva;
+    private Vector3 escalaOriginalSprite;
+    private Vector3 posicionOriginalSprite;
+
+    private Vector2 origenLocal;
+    private float longitudSpriteOriginal;
+    private float grosorOriginalCollider;
+
+    private void Awake()
+    {
+        if (spriteLaser != null)
+        {
+            escalaOriginalSprite =
+                spriteLaser.transform.localScale;
+
+            posicionOriginalSprite =
+                spriteLaser.transform.localPosition;
+
+            if (spriteLaser.sprite != null)
+            {
+                longitudSpriteOriginal =
+                    spriteLaser.sprite.bounds.size.x *
+                    Mathf.Abs(escalaOriginalSprite.x);
+            }
+        }
+
+        if (colliderLaser != null)
+        {
+            grosorOriginalCollider =
+                colliderLaser.size.y;
+
+            colliderLaser.enabled = false;
+            colliderLaser.isTrigger = true;
+        }
+    }
 
     public void Inicializar(Transform objetivo, Transform origen)
     {
@@ -42,50 +84,49 @@ public float retrasoAntesDelDisparo = 0.5f;
 
         activo = false;
 
+        if (puntoOrigen != null)
+        {
+            origenLocal =
+                transform.InverseTransformPoint(
+                    puntoOrigen.position
+                );
+        }
+
         if (efectoCarga != null)
             efectoCarga.SetActive(true);
 
         if (efectoLaser != null)
             efectoLaser.SetActive(false);
 
-        if (colliderLaser != null)
-            colliderLaser.enabled = false;
-
-        secuenciaActiva = StartCoroutine(SecuenciaLaser());
+        StartCoroutine(SecuenciaLaser());
     }
 
     private IEnumerator SecuenciaLaser()
-{
-    // ETAPA 1: mostrar la carga.
-    yield return new WaitForSeconds(duracionCarga);
+    {
+        yield return new WaitForSeconds(duracionCarga);
 
-    // ETAPA 2: pequeña anticipación antes del disparo.
-    yield return new WaitForSeconds(retrasoAntesDelDisparo);
+        yield return new WaitForSeconds(retrasoAntesDelDisparo);
 
-    // ETAPA 3: mostrar el rayo.
-    if (efectoCarga != null)
-        efectoCarga.SetActive(false);
+        if (efectoCarga != null)
+            efectoCarga.SetActive(false);
 
-    if (efectoLaser != null)
-        efectoLaser.SetActive(true);
+        if (efectoLaser != null)
+            efectoLaser.SetActive(true);
 
-    // El Animation Event ActivarDanio()
-    // activa el daño cuando aparece visualmente el rayo.
+        yield return new WaitForSeconds(duracion);
 
-    // ETAPA 4: mantener el disparo.
-    yield return new WaitForSeconds(duracion);
+        DesactivarDanio();
 
-    DesactivarDanio();
-
-    Destroy(gameObject);
-}
+        Destroy(gameObject);
+    }
 
     private void Update()
     {
         if (jugador == null)
             return;
 
-        Vector2 direccion = jugador.position - transform.position;
+        Vector2 direccion =
+            jugador.position - transform.position;
 
         float angulo = Mathf.Atan2(
             direccion.y,
@@ -98,73 +139,120 @@ public float retrasoAntesDelDisparo = 0.5f;
             velocidadRotacion * Time.deltaTime
         );
 
-        transform.rotation = Quaternion.Euler(
-            0f,
-            0f,
-            nuevoAngulo
-        );
+        transform.rotation =
+            Quaternion.Euler(0f, 0f, nuevoAngulo);
     }
 
     private void LateUpdate()
     {
         if (activo)
-            ActualizarCollider();
+            ActualizarLaser();
     }
 
-    // Calcula el tamaño del collider según el sprite actual.
-    private void ActualizarCollider()
-    {
-        if (colliderLaser == null || spriteLaser == null)
-            return;
+    
+private void ActualizarLaser()
+{
+    if (puntoOrigen == null ||
+        spriteLaser == null ||
+        colliderLaser == null)
+        return;
 
+    // Obtener la longitud cuando el Animator
+    // haya asignado el primer sprite.
+    if (longitudSpriteOriginal <= 0f)
+    {
         if (spriteLaser.sprite == null)
             return;
 
-        Bounds bounds = spriteLaser.sprite.bounds;
+        longitudSpriteOriginal =
+            spriteLaser.sprite.bounds.size.x *
+            Mathf.Abs(escalaOriginalSprite.x);
 
-        // Convertir los límites del sprite a espacio local
-        // del objeto principal del láser.
-        Vector3 escala = spriteLaser.transform.lossyScale;
-        Vector3 escalaPadre = transform.lossyScale;
+        if (longitudSpriteOriginal <= 0f)
+            return;
+    }
 
-        float escalaX = escala.x / escalaPadre.x;
-        float escalaY = escala.y / escalaPadre.y;
+    Vector2 direccion = transform.right;
 
-        colliderLaser.size = new Vector2(
-            bounds.size.x * Mathf.Abs(escalaX),
-            bounds.size.y * Mathf.Abs(escalaY) * grosorCollider
-        );
+    // Detectar el primer obstáculo.
+    RaycastHit2D impacto = Physics2D.Raycast(
+        puntoOrigen.position,
+        direccion,
+        longitudMaxima,
+        capasObstaculos
+    );
 
-        Vector3 centroMundo =
-            spriteLaser.transform.TransformPoint(bounds.center);
+    float longitudActual = longitudMaxima;
 
-        Vector3 centroLocal =
-            transform.InverseTransformPoint(centroMundo);
-
-        colliderLaser.offset = new Vector2(
-            centroLocal.x,
-            centroLocal.y
+    if (impacto.collider != null)
+    {
+        longitudActual = Mathf.Max(
+            0f,
+            impacto.distance - margenObstaculo
         );
     }
 
-    // Animation Event: primer fotograma visible del rayo.
+    // Convertir longitud mundial a longitud local.
+    float escalaX = Mathf.Abs(transform.lossyScale.x);
+
+    if (escalaX < 0.0001f)
+        return;
+
+    float longitudLocal = longitudActual / escalaX;
+
+    // Ajustar el sprite.
+    float factor = longitudLocal / longitudSpriteOriginal;
+
+    Vector3 escalaNueva = escalaOriginalSprite;
+    escalaNueva.x *= factor;
+
+    spriteLaser.transform.localScale = escalaNueva;
+
+    // Posicionar el sprite desde PuntoOrigen.
+    spriteLaser.transform.localPosition = new Vector3(
+        origenLocal.x + longitudLocal * 0.5f,
+        posicionOriginalSprite.y,
+        posicionOriginalSprite.z
+    );
+
+    // Ajustar collider de daño.
+    colliderLaser.size = new Vector2(
+        longitudLocal,
+        grosorOriginalCollider * grosorCollider
+    );
+
+    colliderLaser.offset = new Vector2(
+        origenLocal.x + longitudLocal * 0.5f,
+        origenLocal.y
+    );
+}
+
+
     public void ActivarDanio()
     {
         if (activo)
             return;
 
+        if (puntoOrigen == null ||
+            spriteLaser == null ||
+            colliderLaser == null)
+        {
+            Debug.LogError(
+                "Faltan referencias en LaserGiratorio."
+            );
+            return;
+        }
+
         activo = true;
         siguienteDanio = 0f;
 
-        ActualizarCollider();
+        ActualizarLaser();
 
-        if (colliderLaser != null)
-            colliderLaser.enabled = true;
+        colliderLaser.enabled = true;
 
         Debug.Log("DAÑO DEL LÁSER ACTIVADO");
     }
 
-    // Desactiva el daño cuando termina el disparo.
     public void DesactivarDanio()
     {
         activo = false;
@@ -187,10 +275,13 @@ public float retrasoAntesDelDisparo = 0.5f;
             return;
 
         jugadorScript.RecibirDanioRaices(
-            origenDanio != null ? origenDanio : transform
+            origenDanio != null
+                ? origenDanio
+                : transform
         );
 
-        siguienteDanio = Time.time + intervaloDanio;
+        siguienteDanio =
+            Time.time + intervaloDanio;
 
         Debug.Log("JUGADOR ALCANZADO POR EL LÁSER");
     }
