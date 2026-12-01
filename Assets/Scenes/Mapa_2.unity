@@ -548,13 +548,17 @@ PrefabInstance:
       propertyPath: vidaMaxima
       value: 20
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7251027817609930436, guid: a26d0c89f11c73d46a771b48768e0a76, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1908334491414505992, guid: a26d0c89f11c73d46a771b48768e0a76, type: 3}
       insertIndex: -1
       addedObject: {fileID: 268777861}
+    - targetCorrespondingSourceObject: {fileID: 1908334491414505992, guid: a26d0c89f11c73d46a771b48768e0a76, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 268777871}
   m_SourcePrefab: {fileID: 100100000, guid: a26d0c89f11c73d46a771b48768e0a76, type: 3}
 --- !u!1 &268777860 stripped
 GameObject:
@@ -575,6 +579,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControladorJefeSala
   salaJefe: {fileID: 1277908070}
   piedraMagica: {fileID: 1487893843}
+--- !u!114 &268777871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 268777860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99fc4bbd6bc84ec43b1ce6eaaf67a3c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarraJefeEnemigo
+  barraVidaJefe: {fileID: 0}
+  vidaMaxima: 20
+  vidaActual: 20
+  player: {fileID: 0}
+  detectionRadius: 10
+  ocultarAlAlejarse: 1
+  margenSalida: 2
 --- !u!1001 &296947725
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -3,6 +3,10 @@ using System.Collections;
 
 public class CaballeroHealth : MonoBehaviour, IRecibirDanio
 {
+    [Header("Configuración de Jefe")]
+    [Tooltip("Déjalo activado solo si este objeto es un jefe que usa la barra de jefe.")]
+    public bool esJefe = true;
+
     [Header("Vida del Caballero Oscuro")]
     public int vidaMaxima = 3;
     private int vidaActual;
@@ -11,6 +15,8 @@ public class CaballeroHealth : MonoBehaviour, IRecibirDanio
     private Collider2D col;
     private SpriteRenderer spriteRenderer;
     private bool muerto = false;
+
+    private BarraJefeEnemigo barraJefe;
 
     [Header("Efecto de Daño")]
     public float tiempoParpadeo = 0.1f;
@@ -26,6 +32,16 @@ public class CaballeroHealth : MonoBehaviour, IRecibirDanio
         animator = GetComponent<Animator>();
         col = GetComponent<Collider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (esJefe)
+        {
+            barraJefe = GetComponent<BarraJefeEnemigo>();
+            if (barraJefe != null)
+            {
+                barraJefe.vidaMaxima = vidaMaxima;
+                barraJefe.vidaActual = vidaActual;
+            }
+        }
 
         if (animator != null)
         {
@@ -57,6 +73,23 @@ public class CaballeroHealth : MonoBehaviour, IRecibirDanio
             "¡Golpe al Caballero Oscuro! Vida restante: " +
             vidaActual
         );
+
+        // Solo si es jefe afecta la barra de jefe
+        if (esJefe)
+        {
+            if (barraJefe != null)
+            {
+                barraJefe.ActualizarDaño(vidaActual);
+            }
+            else if (ControladorBarraJefe.Instancia != null)
+            {
+                ControladorBarraJefe.Instancia.RecibirDaño(vidaActual);
+                if (vidaActual <= 0)
+                {
+                    ControladorBarraJefe.Instancia.gameObject.SetActive(false);
+                }
+            }
+        }
 
         // Actualizamos la barra de vida flotante si la tiene equipada
         BarraVidaFlotante barraFlotante = GetComponent<BarraVidaFlotante>();
@@ -108,6 +141,18 @@ public class CaballeroHealth : MonoBehaviour, IRecibirDanio
             return;
 
         muerto = true;
+
+        if (esJefe)
+        {
+            if (barraJefe != null)
+            {
+                barraJefe.OcultarBarra();
+            }
+            else if (ControladorBarraJefe.Instancia != null)
+            {
+                ControladorBarraJefe.Instancia.gameObject.SetActive(false);
+            }
+        }
 
         StopAllCoroutines();
 
