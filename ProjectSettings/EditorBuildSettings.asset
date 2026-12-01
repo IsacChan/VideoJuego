@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/EscenaHistoria5.unity
     guid: 4aaba95161223aa46808fb565fb8e71f
+  - enabled: 1
+    path: Assets/Scenes/EscenaHistoria6.unity
+    guid: 195a8ff8f4ef8c74dad16ad7268c0814
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

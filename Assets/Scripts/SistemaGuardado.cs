@@ -104,4 +104,22 @@ Debug.Log("JSON CARGADO:\n" + json);
             return null;
         }
     }
+
+    public static void EliminarPartida()
+{
+    try
+    {
+        if (File.Exists(RutaGuardado))
+        {
+            File.Delete(RutaGuardado);
+            Debug.Log("Partida anterior eliminada.");
+        }
+    }
+    catch (Exception e)
+    {
+        Debug.LogError(
+            "Error al eliminar la partida: " + e.Message
+        );
+    }
+}
 }

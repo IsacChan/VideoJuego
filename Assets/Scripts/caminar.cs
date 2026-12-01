@@ -782,7 +782,10 @@ public class caminar : MonoBehaviour
         recibiendoDanio = true;
         atacando = false;
 
-        attackHitbox.SetActive(false);
+        if (attackHitbox != null)
+{
+    attackHitbox.SetActive(false);
+}
         rb2D.linearVelocity = Vector2.zero;
 
         Vector2 direccionRebote = (transform.position - enemigo.position).normalized;
