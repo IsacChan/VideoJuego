@@ -148,14 +148,40 @@ void Start()
     attackTimer = attackCooldown;
 
     // Buscar barra de vida automáticamente.
-    BuscarBarraVida();
+// Buscar al jugador si no está asignado.
+if (player == null)
+{
+    GameObject jugadorEncontrado =
+        GameObject.FindGameObjectWithTag("Player");
 
-    // Inicializar barra de vida.
-    if (barraVidaJefe != null)
+    if (jugadorEncontrado != null)
     {
-        barraVidaJefe.InicializarVida(vida);
-        barraVidaJefe.gameObject.SetActive(false);
+        player = jugadorEncontrado.transform;
     }
+}
+
+// Buscar barra de vida automáticamente.
+BuscarBarraVida();
+
+// Inicializar barra de vida.
+if (barraVidaJefe != null)
+{
+    barraVidaJefe.InicializarVida(vida);
+
+    bool mostrarBarra = false;
+
+    if (player != null)
+    {
+        float distancia = Vector2.Distance(
+            transform.position,
+            player.position
+        );
+
+        mostrarBarra = distancia <= detectionRadius;
+    }
+
+    barraVidaJefe.gameObject.SetActive(mostrarBarra);
+}
 
     // Comprobar configuración del ataque seleccionado.
     if (tipoAtaque == TipoAtaque.Raices && ataqueCircular == null)
