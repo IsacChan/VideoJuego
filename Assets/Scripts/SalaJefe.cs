@@ -175,6 +175,52 @@ public class SalaJefe : MonoBehaviour
         VerificarEntrada();
     }
 
+
+public void ActualizarPuertaTrasCargarPartida()
+{
+    // Buscar nuevamente el inventario después de restaurar la partida.
+    inventario = FindFirstObjectByType<InventarioJugador>(
+        FindObjectsInactive.Include
+    );
+
+    if (inventario == null)
+    {
+        Debug.LogError(
+            "No se encontró InventarioJugador al actualizar la puerta."
+        );
+        return;
+    }
+
+    // Si el jefe ya fue derrotado, no modificar su estado.
+    if (jefeDerrotado)
+        return;
+
+    // Si el combate ya comenzó, conservar la puerta cerrada.
+    if (combateIniciado)
+        return;
+
+    int llaves = inventario.llavesActuales;
+
+    if (llaves >= llavesNecesarias)
+    {
+        CambiarPuerta(false);
+
+        Debug.Log(
+            "PARTIDA RESTAURADA: Se tienen " +
+            llaves + " llaves. Puerta del jefe ABIERTA."
+        );
+    }
+    else
+    {
+        CambiarPuerta(true);
+
+        Debug.Log(
+            "PARTIDA RESTAURADA: Faltan llaves. Puerta del jefe CERRADA."
+        );
+    }
+}
+
+
     void VerificarEntrada()
     {
         if (colliderJugador == null)
