@@ -108,30 +108,32 @@ public ControladorCinematicaFinal controladorCinematica;
     // INICIO
     // =========================
 
-    private void BuscarBarraVida()
+    
+private void BuscarBarraVida()
 {
-    // Si ya está asignada manualmente, no buscar otra.
+    // Buscar directamente la barra persistente,
+    // incluyendo objetos inactivos.
+    barraVidaJefe =
+        FindFirstObjectByType<ControladorBarraJefe>(
+            FindObjectsInactive.Include
+        );
+
     if (barraVidaJefe != null)
-        return;
-
-    // Buscar todos los Canvas de la escena.
-    Canvas[] canvases = FindObjectsByType<Canvas>(
-        FindObjectsSortMode.None
-    );
-
-    foreach (Canvas canvas in canvases)
     {
-        barraVidaJefe = canvas.GetComponentInChildren<ControladorBarraJefe>(true);
-
-        if (barraVidaJefe != null)
-        {
-            Debug.Log("Barra de vida encontrada en el Canvas: " + canvas.name);
-            return;
-        }
+        Debug.Log(
+            "Barra de vida persistente encontrada y asignada: " +
+            barraVidaJefe.gameObject.name
+        );
     }
-
-    Debug.LogWarning("No se encontró la barra de vida dentro de ningún Canvas.");
+    else
+    {
+        Debug.LogError(
+            "No se encontró ControladorBarraJefe. " +
+            "Comprueba que el Canvas persistente exista."
+        );
+    }
 }
+
 
 void Start()
 {
@@ -147,43 +149,28 @@ void Start()
     // Inicializar enfriamiento.
     attackTimer = attackCooldown;
 
-    // Buscar barra de vida automáticamente.
-// Buscar al jugador si no está asignado.
-if (player == null)
-{
-    GameObject jugadorEncontrado =
-        GameObject.FindGameObjectWithTag("Player");
-
-    if (jugadorEncontrado != null)
+    // Recuperar referencia al jugador.
+    if (player == null)
     {
-        player = jugadorEncontrado.transform;
-    }
-}
+        GameObject jugadorEncontrado =
+            GameObject.FindGameObjectWithTag("Player");
 
-// Buscar barra de vida automáticamente.
-BuscarBarraVida();
-
-// Inicializar barra de vida.
-if (barraVidaJefe != null)
-{
-    barraVidaJefe.InicializarVida(vida);
-
-    bool mostrarBarra = false;
-
-    if (player != null)
-    {
-        float distancia = Vector2.Distance(
-            transform.position,
-            player.position
-        );
-
-        mostrarBarra = distancia <= detectionRadius;
+        if (jugadorEncontrado != null)
+            player = jugadorEncontrado.transform;
     }
 
-    barraVidaJefe.gameObject.SetActive(mostrarBarra);
-}
+    // Buscar la barra persistente.
+    BuscarBarraVida();
 
-    // Comprobar configuración del ataque seleccionado.
+    // Inicializar barra del jefe.
+    if (barraVidaJefe != null)
+    {
+        barraVidaJefe.InicializarVida(vida);
+
+        barraVidaJefe.gameObject.SetActive(false);
+    }
+
+    // Comprobar configuración del ataque.
     if (tipoAtaque == TipoAtaque.Raices && ataqueCircular == null)
     {
         Debug.LogWarning(
