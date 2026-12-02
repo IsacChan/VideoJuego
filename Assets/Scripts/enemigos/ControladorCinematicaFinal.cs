@@ -19,29 +19,38 @@ public class ControladorCinematicaFinal : MonoBehaviour
 
     private void Awake()
     {
+        if (interfazJugador == null)
+            interfazJugador = new GameObject[0];
+
         estadosInterfaz = new bool[interfazJugador.Length];
 
-        videoPlayer.playOnAwake = false;
-        videoPlayer.isLooping = false;
-        videoPlayer.timeUpdateMode =
-            VideoTimeUpdateMode.UnscaledGameTime;
+        if (videoPlayer != null)
+        {
+            videoPlayer.playOnAwake = false;
+            videoPlayer.isLooping = false;
 
-        videoPlayer.prepareCompleted += AlPrepararVideo;
-        videoPlayer.loopPointReached += AlTerminarVideo;
+            videoPlayer.timeUpdateMode =
+                VideoTimeUpdateMode.UnscaledGameTime;
 
-        canvasCinematica.SetActive(false);
+            videoPlayer.prepareCompleted += AlPrepararVideo;
+            videoPlayer.loopPointReached += AlTerminarVideo;
+        }
+
+        if (canvasCinematica != null)
+            canvasCinematica.SetActive(false);
     }
 
     public void ReproducirCinematica()
     {
-        if (reproduciendo || videoPlayer == null)
+        if (reproduciendo || videoPlayer == null ||
+            canvasCinematica == null)
             return;
 
         reproduciendo = true;
 
         tiempoAnterior = Time.timeScale;
 
-        // Ocultar interfaces del juego.
+        // Guardar y ocultar interfaces.
         for (int i = 0; i < interfazJugador.Length; i++)
         {
             if (interfazJugador[i] == null)
@@ -53,10 +62,10 @@ public class ControladorCinematicaFinal : MonoBehaviour
             interfazJugador[i].SetActive(false);
         }
 
-        // Mostrar Canvas de la cinemática.
+        // Mostrar cinemática.
         canvasCinematica.SetActive(true);
 
-        // Pausar el juego.
+        // Pausar juego.
         Time.timeScale = 0f;
 
         // Preparar video.
@@ -85,8 +94,13 @@ public class ControladorCinematicaFinal : MonoBehaviour
         if (!reproduciendo)
             return;
 
-        // Ocultar cinemática.
-        canvasCinematica.SetActive(false);
+        // Detener video.
+        if (videoPlayer != null)
+            videoPlayer.Stop();
+
+        // Ocultar Canvas cinematográfico.
+        if (canvasCinematica != null)
+            canvasCinematica.SetActive(false);
 
         // Restaurar interfaces.
         for (int i = 0; i < interfazJugador.Length; i++)
@@ -99,7 +113,7 @@ public class ControladorCinematicaFinal : MonoBehaviour
             }
         }
 
-        // Reanudar tiempo del juego.
+        // Restaurar tiempo.
         Time.timeScale = tiempoAnterior;
 
         reproduciendo = false;
@@ -117,7 +131,22 @@ public class ControladorCinematicaFinal : MonoBehaviour
 
         if (reproduciendo)
         {
+            // Restaurar interfaces si se interrumpe.
+            for (int i = 0; i < interfazJugador.Length; i++)
+            {
+                if (interfazJugador[i] != null)
+                {
+                    interfazJugador[i].SetActive(
+                        estadosInterfaz[i]
+                    );
+                }
+            }
+
+            if (canvasCinematica != null)
+                canvasCinematica.SetActive(false);
+
             Time.timeScale = tiempoAnterior;
+            reproduciendo = false;
         }
     }
 }

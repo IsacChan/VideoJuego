@@ -187,6 +187,22 @@ public class RestauradorPartida : MonoBehaviour
             );
         }
 
+        // Actualizar puertas de las salas de jefe
+// después de restaurar las llaves.
+SalaJefe[] salasJefe =
+    FindObjectsByType<SalaJefe>(
+        FindObjectsInactive.Include,
+        FindObjectsSortMode.None
+    );
+
+foreach (SalaJefe sala in salasJefe)
+{
+    if (sala != null && sala.gameObject.activeInHierarchy)
+    {
+        sala.ActualizarPuertaTrasCargarPartida();
+    }
+}
+
         // Restaurar ítems obtenidos en InventoryManager
         InventoryManager invManager = InventoryManager.instancia != null
             ? InventoryManager.instancia
