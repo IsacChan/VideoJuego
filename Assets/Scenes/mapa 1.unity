@@ -3253,7 +3253,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1363370424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3353,8 +3353,6 @@ GameObject:
   - component: {fileID: 1366742291}
   - component: {fileID: 1366742294}
   - component: {fileID: 1366742295}
-  - component: {fileID: 1366742297}
-  - component: {fileID: 1366742296}
   m_Layer: 0
   m_Name: Enemigo Final
   m_TagString: Enemy
@@ -3549,7 +3547,7 @@ MonoBehaviour:
   tiempoInicialLaser: 2
   ataqueMartillo: {fileID: 0}
   vida: 20
-  barraVidaJefe: {fileID: 0}
+  barraVidaJefe: {fileID: 210190343}
   tiempoParpadeo: 0.1
   salaJefe: {fileID: 998307911}
   esJefeFinal: 1
@@ -3569,42 +3567,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DetectorMuerteJefeFinal
   animatorJefe: {fileID: 1366742291}
   recompensaJefe: {fileID: 2119860757}
---- !u!114 &1366742296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1366742288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99fc4bbd6bc84ec43b1ce6eaaf67a3c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BarraJefeEnemigo
-  barraAsignada: {fileID: 0}
-  vidaMaxima: 20
-  vidaActual: 20
-  player: {fileID: 0}
-  detectionRadius: 10
-  ocultarAlAlejarse: 1
-  margenSalida: 2
---- !u!114 &1366742297
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1366742288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a58f81291a7e07648acc07fb7d628b99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CaballeroHealth
-  esJefe: 1
-  vidaMaxima: 20
-  tiempoParpadeo: 0.1
-  numeroParpadeos: 3
-  sonidoDerrota: {fileID: 0}
 --- !u!1 &1384406602
 GameObject:
   m_ObjectHideFlags: 0
@@ -218242,7 +218204,7 @@ RectTransform:
   m_Father: {fileID: 1363370427}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

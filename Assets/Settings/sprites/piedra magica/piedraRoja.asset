@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   nombreItem: Fragmento Rojo
   icono: {fileID: 640373752083243529, guid: d8a0a6c2c1d8e4c4ebe2ad2e454051cb, type: 3}
-  descripcion: fragmento magico del corazon de
+  descripcion: Piedra del Poder
   maxStack: 1
   esConsumible: 0

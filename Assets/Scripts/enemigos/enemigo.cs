@@ -73,7 +73,9 @@ private Vector2 direccionAtaque = Vector2.down;
     public int vida = 3;
 
     [Header("UI Barra de Vida")]
-    [SerializeField] private ControladorBarraJefe barraVidaJefe; // <--- Referencia a la barra de vida
+[SerializeField] private ControladorBarraJefe barraVidaJefe;
+
+
 
     [Header("Daño")]
     public float tiempoParpadeo = 0.1f;
@@ -106,36 +108,69 @@ public ControladorCinematicaFinal controladorCinematica;
     // INICIO
     // =========================
 
+    private void BuscarBarraVida()
+{
+    // Si ya está asignada manualmente, no buscar otra.
+    if (barraVidaJefe != null)
+        return;
+
+    // Buscar todos los Canvas de la escena.
+    Canvas[] canvases = FindObjectsByType<Canvas>(
+        FindObjectsSortMode.None
+    );
+
+    foreach (Canvas canvas in canvases)
+    {
+        barraVidaJefe = canvas.GetComponentInChildren<ControladorBarraJefe>(true);
+
+        if (barraVidaJefe != null)
+        {
+            Debug.Log("Barra de vida encontrada en el Canvas: " + canvas.name);
+            return;
+        }
+    }
+
+    Debug.LogWarning("No se encontró la barra de vida dentro de ningún Canvas.");
+}
+
 void Start()
 {
+    // Obtener componentes.
     rb = GetComponent<Rigidbody2D>();
     animator = GetComponent<Animator>();
     spriteRenderer = GetComponent<SpriteRenderer>();
     col = GetComponent<Collider2D>();
 
-    // Buscar ataque de raíces
+    // Buscar ataque de raíces.
     ataqueCircular = GetComponent<AtaqueRaicesCircular>();
 
-    // Inicializar enfriamiento
+    // Inicializar enfriamiento.
     attackTimer = attackCooldown;
 
-    // Inicializar barra de vida
+    // Buscar barra de vida automáticamente.
+    BuscarBarraVida();
+
+    // Inicializar barra de vida.
     if (barraVidaJefe != null)
     {
         barraVidaJefe.InicializarVida(vida);
         barraVidaJefe.gameObject.SetActive(false);
     }
 
-    // Comprobar configuración del ataque seleccionado
+    // Comprobar configuración del ataque seleccionado.
     if (tipoAtaque == TipoAtaque.Raices && ataqueCircular == null)
     {
-        Debug.LogWarning("Este enemigo está configurado para raíces, pero no tiene AtaqueRaicesCircular.");
+        Debug.LogWarning(
+            "Este enemigo está configurado para raíces, pero no tiene AtaqueRaicesCircular."
+        );
     }
 
     if (tipoAtaque == TipoAtaque.Laser &&
         (prefabLaser == null || puntoDisparoLaser == null))
     {
-        Debug.LogWarning("Falta asignar el prefab o el punto de disparo del láser.");
+        Debug.LogWarning(
+            "Falta asignar el prefab o el punto de disparo del láser."
+        );
     }
 }
 
